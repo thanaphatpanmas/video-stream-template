@@ -1,35 +1,45 @@
 # Video Stream Template
 
-A starter project for video streaming apps with a web client, a backend API, and LiveKit and Coturn services.
+A starter project for video streaming apps with a web client, an API, and local LiveKit and Coturn services.
 
-**Project context:** Academic project. No longer in active development.
+> **Status** · Academic project · Discontinued
 
 ## Tech Stack
 
-TypeScript, Next.js, Python, FastAPI, LiveKit, Coturn, and Docker Compose.
+TypeScript, Next.js, Python 3.11, FastAPI, LiveKit, Coturn, and Docker Compose.
 
 ## Getting Started
 
-From the repository root, install dependencies with `pnpm install`. Copy [.env.example](.env.example) to `.env` and fill in the service settings. Generate the service configurations from the same directory:
+Use Node.js 20, pnpm, Python 3.11 with Poetry, and Docker Compose. Copy the [root environment example](.env.example) to `.env` and fill in the streaming service settings. Install the client dependencies from the repository root:
 
-- On Linux, run `bash scripts/linux/generate_config.sh` with `envsubst` installed.
-- On Windows, run `scripts\windows\generate_config.bat`.
+```bash
+pnpm install
+```
 
-Then start the streaming services:
+Generate the LiveKit and Coturn configuration from the repository root. On Linux, install `envsubst` and run `bash scripts/linux/generate_config.sh`. On Windows, run `.\scripts\windows\generate_config.bat`.
+
+Start the streaming services:
 
 ```bash
 docker compose up -d
 ```
 
-Follow the [client guide](client/README.md) and [server guide](server/README.md) to run the app and API.
+Configure the [API environment](server/.env.example) and [client environment](client/.env.example). Run the API and web app in separate terminals from the repository root.
+
+| Component | Commands | Guide |
+| --- | --- | --- |
+| API | `cd server`, `poetry install`, `poetry run fastapi dev` | [Server setup](server/README.md) |
+| Web app | `cd client`, `pnpm dev` | [Client setup](client/README.md) |
+
+Open `http://localhost:3000` for the web app.
 
 ## Project Structure
 
 - [client/](client/) — Web app and LiveKit client.
 - [server/](server/) — API.
-- [scripts/](scripts/) — Platform-specific configuration and development scripts.
+- [scripts/](scripts/) — Configuration and development scripts for Linux and Windows.
 - [docker-compose.yml](docker-compose.yml) — LiveKit and Coturn services.
 
-## Original Development Workflow
+## Development History
 
-See [commitlint.config.js](commitlint.config.js) for the commit message rules.
+See the [commit message rules](commitlint.config.js) for the original workflow.
