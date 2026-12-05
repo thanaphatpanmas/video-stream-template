@@ -1,50 +1,35 @@
-# 📹 Video Stream Template
+# Video Stream Template
 
-[![Status: Stable](https://img.shields.io/badge/Status-Stable-brightgreen)](https://your-badge-url)
+A starter project for video streaming apps with a web client, a backend API, and LiveKit and Coturn services.
 
-> A template project for building video streaming applications.
+**Project context:** Academic project. No longer in active development.
 
----
+## Tech Stack
 
-## ✨ Root Workspace ✨
+TypeScript, Next.js, Python, FastAPI, LiveKit, Coturn, and Docker Compose.
 
-เพื่อความสะดวกและรวดเร็ว ให้รันคำสั่งติดตั้ง dependencies ที่ **root** ของโปรเจกต์ก่อน
+## Getting Started
 
-```bash
-pnpm install
-```
+From the repository root, install dependencies with `pnpm install`. Copy [.env.example](.env.example) to `.env` and fill in the service settings. Generate the service configurations from the same directory:
 
-#### 🐳 Docker Compose Up 🐳
+- On Linux, run `bash scripts/linux/generate_config.sh` with `envsubst` installed.
+- On Windows, run `scripts\windows\generate_config.bat`.
 
-```bash
-./scripts/generate-config.sh
-```
+Then start the streaming services:
 
 ```bash
 docker compose up -d
 ```
 
-##### ❌ (Optional) Reset Docker ❌
+Follow the [client guide](client/README.md) and [server guide](server/README.md) to run the app and API.
 
-```bash
-docker system prune -af
-```
+## Project Structure
 
----
+- [client/](client/) — Web app and LiveKit client.
+- [server/](server/) — API.
+- [scripts/](scripts/) — Platform-specific configuration and development scripts.
+- [docker-compose.yml](docker-compose.yml) — LiveKit and Coturn services.
 
-## Tech Stack 🚀
+## Original Development Workflow
 
-| Technology | Icon                                                                                                              |
-| ---------- | ----------------------------------------------------------------------------------------------------------------- |
-| TypeScript | ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) |
-| Python     | ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)             |
-| Next.js    | ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)          |
-| FastAPI    | ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)          |
-| LiveKit    | ![LiveKit](https://img.shields.io/badge/LiveKit-000000?style=for-the-badge&logo=livekit&logoColor=white)          |
-| Coturn     | ![Coturn](https://img.shields.io/badge/Coturn-4676C8?style=for-the-badge&logo=coturn&logoColor=white)             |
-
----
-
-## 📚 Pre-Commit 📚
-
-- please read commitlint.config.js
+See [commitlint.config.js](commitlint.config.js) for the commit message rules.
